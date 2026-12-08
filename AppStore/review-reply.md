@@ -56,3 +56,26 @@ maratismodest@gmail.com
 5. Schedule: «Set Up Plan» → заполните поля → Save → покажите результат → Edit.
 6. Tips: пролистайте категории.
 7. Остановите запись (1–2 минуты) и приложите её к ответу.
+
+---
+
+# Reply to App Review — Submission 835141d7 (December 7, 2026)
+
+Перед ответом: App Store Connect → App Information → **Name** = `SmileTrack – Aligner Tracker`,
+Subtitle = `22h Wear Timer & Tray Reminder`. Сохраните, затем вставьте текст ниже в ответ.
+
+---
+
+Hello, and thank you for the review.
+
+**Guideline 2.3.7 - Accurate Metadata**
+We removed the price reference from the app name. The app is now named "SmileTrack – Aligner Tracker". No other metadata field refers to price.
+
+**Guideline 2.1 - Does the app support widgets?**
+No. SmileTrack does not offer any Home Screen, Lock Screen, or StandBy widgets, and none appear in the widget gallery.
+
+The app has a widget extension (AlignerWidgetExtension), but only because ActivityKit requires one for Live Activities. It contains one Live Activity and no widgets. The Live Activity shows the remaining off-aligner time on the Lock Screen and in the Dynamic Island. It starts when the user taps "Take Aligners Out" on the Today tab and ends when they tap "Put Aligners In".
+
+Best regards,
+Marat Faizerakhmanov
+maratismodest@gmail.com
