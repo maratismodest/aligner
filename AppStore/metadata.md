@@ -86,3 +86,5 @@ Regenerate: run the Debug build in a simulator with launch arguments `-demoData 
 ## App Privacy
 
 Answer **"No, we do not collect data from this app"**. Result on the product page: **Data Not Collected**.
+
+This stays correct with the Mirror feature (1.1.0+): the front-camera image is only shown live on screen and never leaves the device, and Apple counts data as "collected" only when it is transmitted off the device.

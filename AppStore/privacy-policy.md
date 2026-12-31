@@ -1,6 +1,6 @@
 # SmileTrack Privacy Policy
 
-_Last updated: November 22, 2026_
+_Last updated: December 31, 2026_
 
 SmileTrack ("the app") is developed by Marat Faizerakhmanov. This policy explains how the app handles your information.
 
@@ -25,6 +25,14 @@ SmileTrack does not:
 ## Notifications and Live Activities
 
 With your permission, the app schedules local notifications (daily limit and tray change reminders) and shows a Live Activity on your Lock Screen. These are created on your device and do not use any server.
+
+## Camera
+
+The Mirror feature uses the front camera, with your permission, so you can see your teeth while changing aligners or brushing. The camera image is shown live on screen only: it is never recorded, saved, or sent anywhere. You can turn off camera access at any time in Settings → Privacy & Security → Camera; the rest of the app keeps working.
+
+## Personalized insights
+
+On devices that support Apple Intelligence, the Tips tab can show personalized insights about your wear history. They are generated entirely on your device by Apple's on-device language model; your data is never sent to the developer, Apple, or any other server.
 
 ## Deleting your data
 

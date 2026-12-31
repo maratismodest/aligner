@@ -68,10 +68,15 @@ enum ReminderScheduler {
 
     // MARK: - Helpers
 
-    private static func add(id: String, title: String, body: String, trigger: UNNotificationTrigger) async {
+    private static func add(
+        id: String,
+        title: LocalizedStringResource,
+        body: LocalizedStringResource,
+        trigger: UNNotificationTrigger
+    ) async {
         let content = UNMutableNotificationContent()
-        content.title = title
-        content.body = body
+        content.title = String(localized: title)
+        content.body = String(localized: body)
         content.sound = .default
         try? await center.add(UNNotificationRequest(identifier: id, content: content, trigger: trigger))
     }

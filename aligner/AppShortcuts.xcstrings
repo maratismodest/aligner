@@ -1,0 +1,173 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "How much time is left in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Wie viel Zeit bleibt noch in ${applicationName}",
+              "Wie viel Zeit habe ich noch in ${applicationName}",
+              "${applicationName} prüfen",
+              "Status in ${applicationName} abfragen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "How much time is left in ${applicationName}",
+              "Check ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "¿Cuánto tiempo me queda en ${applicationName}?",
+              "Consulta ${applicationName}",
+              "¿Cuánto tiempo queda en ${applicationName}?"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Quanto tempo falta no ${applicationName}",
+              "Quanto tempo ainda tenho no ${applicationName}",
+              "Verificar ${applicationName}",
+              "Ver status no ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Сколько времени осталось в ${applicationName}",
+              "Проверь ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Put aligners in with ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Aligner einsetzen mit ${applicationName}",
+              "Aligner in ${applicationName} einsetzen",
+              "${applicationName}-Timer stoppen",
+              "Timer in ${applicationName} stoppen"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Put aligners in with ${applicationName}",
+              "Stop ${applicationName} timer"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Ponerme los alineadores con ${applicationName}",
+              "Detén el temporizador de ${applicationName}",
+              "Ya tengo los alineadores puestos en ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Colocar alinhadores no ${applicationName}",
+              "Coloquei os alinhadores no ${applicationName}",
+              "Parar timer do ${applicationName}",
+              "Parar o cronômetro do ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Надень каппы в ${applicationName}",
+              "Останови таймер ${applicationName}",
+              "Каппы надеты в ${applicationName}"
+            ]
+          }
+        }
+      }
+    },
+    "Take out aligners in ${applicationName}" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Aligner herausnehmen in ${applicationName}",
+              "Aligner in ${applicationName} herausnehmen",
+              "${applicationName}-Timer starten",
+              "Timer in ${applicationName} starten"
+            ]
+          }
+        },
+        "en" : {
+          "stringSet" : {
+            "state" : "new",
+            "values" : [
+              "Take out aligners in ${applicationName}",
+              "Start ${applicationName} timer"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Quitarme los alineadores en ${applicationName}",
+              "Inicia el temporizador de ${applicationName}",
+              "Me he quitado los alineadores en ${applicationName}"
+            ]
+          }
+        },
+        "pt-BR" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Tirar alinhadores no ${applicationName}",
+              "Tirei os alinhadores no ${applicationName}",
+              "Iniciar timer do ${applicationName}",
+              "Iniciar o cronômetro do ${applicationName}"
+            ]
+          }
+        },
+        "ru" : {
+          "stringSet" : {
+            "state" : "machine_translated",
+            "values" : [
+              "Сними каппы в ${applicationName}",
+              "Запусти таймер ${applicationName}",
+              "Каппы сняты в ${applicationName}"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

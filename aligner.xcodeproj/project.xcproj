@@ -8,6 +8,10 @@
     "development": "en",
     "supported": [
       "Base",
+      "de",
+      "es",
+      "pt-BR",
+      "ru",
     ],
   },
   "files": [
@@ -22,6 +26,11 @@
       ],
       "membership-exceptions": [
         {
+          "target": "aligner",
+          "inclusions": [
+            "Localizable.xcstrings",
+          ],
+        }, {
           "target": "AlignerWidgetExtension",
           "exclusions": [
             "Info.plist",

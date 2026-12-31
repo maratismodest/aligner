@@ -2,9 +2,9 @@ import SwiftUI
 import SwiftData
 
 struct Tip: Identifiable {
-    let title: String
-    let text: String
-    var id: String { title }
+    let title: LocalizedStringResource
+    let text: LocalizedStringResource
+    var id: String { title.key }
 
     /// Rotates through all tips, one per calendar day.
     static func ofTheDay(_ date: Date) -> Tip {
@@ -19,7 +19,7 @@ enum TipCategory: String, CaseIterable, Identifiable {
 
     var id: Self { self }
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
         case .schedule: "Wear Schedule"
         case .nutrition: "Food & Drinks"
@@ -109,7 +109,11 @@ struct TipsView: View {
                             TipRow(tip: tip)
                         }
                     } header: {
-                        Label(category.title, systemImage: category.icon)
+                        Label {
+                            Text(category.title)
+                        } icon: {
+                            Image(systemName: category.icon)
+                        }
                     }
                 }
 
