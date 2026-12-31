@@ -1,10 +1,14 @@
 import SwiftUI
 import SwiftData
 
-/// Main screen: tracks time without aligners against the 2-hour daily limit.
+/// Main screen: tracks time without aligners against the daily limit.
 struct TodayView: View {
     @Environment(\.modelContext) private var context
     @Query(sort: \OffSession.start, order: .reverse) private var sessions: [OffSession]
+    @State private var showMirror = false
+    @State private var showSettings = false
+    @State private var isAddingSession = false
+    @State private var editedSession: OffSession?
 
     private var activeSession: OffSession? { sessions.first { $0.end == nil } }
 
@@ -14,11 +18,31 @@ struct TodayView: View {
                 content(now: timeline.date)
             }
             .navigationTitle("Today")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Settings", systemImage: "gearshape") { showSettings = true }
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Add Session", systemImage: "plus") { isAddingSession = true }
+                }
+            }
+            .fullScreenCover(isPresented: $showMirror) {
+                MirrorView()
+            }
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+            }
+            .sheet(isPresented: $isAddingSession) {
+                SessionEditor(session: nil)
+            }
+            .sheet(item: $editedSession) { session in
+                SessionEditor(session: session)
+            }
         }
         .task {
             let now = Date.now
             let used = sessions.totalOffTime(on: now, now: now)
-            LiveActivityController.sync(
+            await LiveActivityController.sync(
                 offSince: activeSession?.start,
                 limitReachedAt: now.addingTimeInterval(dailyOffLimit - used)
             )
@@ -36,7 +60,12 @@ struct TodayView: View {
                 VStack(spacing: 20) {
                     LimitRing(used: used, isOff: activeSession != nil)
 
-                    toggleButton(used: used)
+                    toggleButton()
+
+                    Button("Open Mirror", systemImage: "person.crop.square") {
+                        showMirror = true
+                    }
+                    .buttonStyle(.bordered)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical)
@@ -48,16 +77,18 @@ struct TodayView: View {
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(todaySessions) { session in
-                        SessionRow(session: session, now: now)
+                        Button {
+                            editedSession = session
+                        } label: {
+                            SessionRow(session: session, now: now)
+                        }
+                        .tint(.primary)
                     }
                     .onDelete { offsets in
                         for index in offsets {
-                            if todaySessions[index].end == nil {
-                                ReminderScheduler.cancelOffLimitReminders()
-                                LiveActivityController.stop()
-                            }
                             context.delete(todaySessions[index])
                         }
+                        Task { await AlignerStore.sessionsChanged(context) }
                     }
                 }
             }
@@ -82,10 +113,10 @@ struct TodayView: View {
         }
     }
 
-    private func toggleButton(used: TimeInterval) -> some View {
+    private func toggleButton() -> some View {
         let isOff = activeSession != nil
         return Button {
-            isOff ? putOn() : takeOff(used: used)
+            Task { await AlignerStore.setOut(!isOff, context: context) }
         } label: {
             Text(isOff ? "Put Aligners In" : "Take Aligners Out")
                 .frame(maxWidth: .infinity)
@@ -93,24 +124,6 @@ struct TodayView: View {
         .buttonStyle(.borderedProminent)
         .controlSize(.large)
         .tint(isOff ? .green : .orange)
-    }
-
-    private func takeOff(used: TimeInterval) {
-        let now = Date.now
-        context.insert(OffSession(start: now))
-        LiveActivityController.start(
-            offSince: now,
-            limitReachedAt: now.addingTimeInterval(dailyOffLimit - used)
-        )
-        Task {
-            await ReminderScheduler.scheduleOffLimitReminders(remaining: dailyOffLimit - used)
-        }
-    }
-
-    private func putOn() {
-        activeSession?.end = .now
-        ReminderScheduler.cancelOffLimitReminders()
-        LiveActivityController.stop()
     }
 }
 
@@ -147,7 +160,7 @@ struct LimitRing: View {
                     .font(.system(.largeTitle, design: .rounded, weight: .bold))
                     .monospacedDigit()
                     .foregroundStyle(isOverLimit ? .red : .primary)
-                Text(isOverLimit ? "over the limit" : "left of 2 h")
+                Text(isOverLimit ? "over the limit" : "left of \(dailyOffLimit.hoursMinutesString)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

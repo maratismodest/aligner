@@ -11,9 +11,11 @@ import SwiftUI
 @main
 struct AlignerWidgetBundle: WidgetBundle {
     var body: some Widget {
-        // Live Activities exist only on iPhone and iPad.
+        AlignerStatusWidget()
+        // Live Activities and controls exist only on iPhone and iPad.
         #if os(iOS)
         AlignerLiveActivity()
+        AlignerControl()
         #endif
     }
 }

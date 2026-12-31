@@ -1,9 +1,6 @@
 import Foundation
 import SwiftData
 
-/// Maximum time per day the aligners may be out of the mouth.
-let dailyOffLimit: TimeInterval = 2 * 60 * 60
-
 /// A period during which the aligners were taken out.
 @Model
 final class OffSession {
@@ -53,27 +50,19 @@ final class TreatmentPlan {
 }
 
 extension TreatmentPlan {
-    /// First day of wearing tray number `tray` (1-based).
-    func firstDay(ofTray tray: Int) -> Date {
-        let calendar = Calendar.current
-        let start = calendar.startOfDay(for: startDate)
-        return calendar.date(byAdding: .day, value: (tray - 1) * daysPerTray, to: start) ?? start
+    /// Plain-value copy of the schedule, also published to the widgets.
+    var schedule: TraySchedule {
+        TraySchedule(startDate: startDate, totalTrays: totalTrays, daysPerTray: daysPerTray)
     }
+
+    /// First day of wearing tray number `tray` (1-based).
+    func firstDay(ofTray tray: Int) -> Date { schedule.firstDay(ofTray: tray) }
 
     /// Day after the last tray is finished.
     var endDate: Date { firstDay(ofTray: totalTrays + 1) }
 
     /// Tray worn on `date`: 0 before treatment starts, `totalTrays + 1` after it ends.
-    func currentTray(on date: Date) -> Int {
-        let calendar = Calendar.current
-        let days = calendar.dateComponents(
-            [.day],
-            from: calendar.startOfDay(for: startDate),
-            to: calendar.startOfDay(for: date)
-        ).day ?? 0
-        guard days >= 0 else { return 0 }
-        return Swift.min(days / daysPerTray + 1, totalTrays + 1)
-    }
+    func currentTray(on date: Date) -> Int { schedule.currentTray(on: date) }
 
     /// Exact moment of the reminder on the day tray `tray` should be put on.
     func reminderDate(forTray tray: Int) -> Date {
@@ -84,12 +73,5 @@ extension TreatmentPlan {
             second: 0,
             of: firstDay(ofTray: tray)
         ) ?? firstDay(ofTray: tray)
-    }
-}
-
-extension TimeInterval {
-    /// "1:05:03"-style representation.
-    var clockString: String {
-        Duration.seconds(Int(self)).formatted(.time(pattern: .hourMinuteSecond))
     }
 }

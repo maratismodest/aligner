@@ -23,10 +23,13 @@ struct ContentView: View {
             if UserDefaults.standard.bool(forKey: "demoData") {
                 // Screenshot mode: sample data and no permission prompt.
                 DemoData.seedIfRequested(context)
+                AlignerStore.save(context)
                 selectedTab = DemoData.initialTab
                 return
             }
             #endif
+            // Widgets may show a stale day (e.g. after midnight), so refresh them on launch.
+            AlignerStore.publishSnapshot(context: context)
             await ReminderScheduler.requestAuthorization()
             // Only the nearest tray changes are scheduled, so refresh them on every launch.
             if let plan = plans.first {

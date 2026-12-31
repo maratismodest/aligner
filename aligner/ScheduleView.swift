@@ -190,6 +190,7 @@ struct PlanEditor: View {
             )
             context.insert(target)
         }
+        AlignerStore.save(context)
         Task { await ReminderScheduler.scheduleTrayChanges(for: target) }
         dismiss()
     }

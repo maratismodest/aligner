@@ -30,7 +30,7 @@ enum ReminderScheduler {
         await add(
             id: offLimitID,
             title: "Put your aligners back in",
-            body: "You've used up today's 2 hours without aligners.",
+            body: "You've used up today's time without aligners.",
             trigger: UNTimeIntervalNotificationTrigger(timeInterval: max(remaining, 1), repeats: false)
         )
     }

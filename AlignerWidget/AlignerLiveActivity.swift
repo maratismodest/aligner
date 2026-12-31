@@ -1,5 +1,6 @@
 #if os(iOS)
 import ActivityKit
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -27,9 +28,13 @@ struct AlignerLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 6) {
                         LimitProgress(state: state, isOverLimit: isOverLimit)
-                        Text(isOverLimit ? "Limit reached — put your aligners in" : "Until the daily limit")
-                            .font(.caption)
-                            .foregroundStyle(isOverLimit ? .red : .secondary)
+                        HStack {
+                            Text(isOverLimit ? "Limit reached — put your aligners in" : "Until the daily limit")
+                                .font(.caption)
+                                .foregroundStyle(isOverLimit ? .red : .secondary)
+                            Spacer()
+                            PutInButton()
+                        }
                     }
                 }
             } compactLeading: {
@@ -69,9 +74,24 @@ private struct LockScreenView: View {
                         .foregroundStyle(isOverLimit ? .red : .white.opacity(0.7))
                 }
             }
-            LimitProgress(state: state, isOverLimit: isOverLimit)
+            HStack(spacing: 12) {
+                LimitProgress(state: state, isOverLimit: isOverLimit)
+                PutInButton()
+            }
         }
         .foregroundStyle(.white)
+    }
+}
+
+/// Ends the session right from the Lock Screen or Dynamic Island.
+private struct PutInButton: View {
+    var body: some View {
+        Button(intent: SetAlignersOutIntent(value: false)) {
+            Label("Put In", systemImage: "checkmark")
+                .font(.caption.bold())
+        }
+        .buttonStyle(.borderedProminent)
+        .tint(.green)
     }
 }
 
