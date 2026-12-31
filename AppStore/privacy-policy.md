@@ -9,7 +9,9 @@ SmileTrack ("the app") is developed by Marat Faizerakhmanov. This policy explain
 The app stores only what you enter or create while using it:
 
 - times when you took your aligners out and put them back in;
-- your treatment plan: start date, number of trays, days per tray and reminder time.
+- your treatment plan: start date, number of trays, days per tray and reminder time;
+- your chosen daily wear-time target (stored in the shared app container on your device so widgets, Control Center and Live Activities stay in sync);
+- an optional name you can enter to display on your exported PDF report.
 
 This information is stored **only on your device**. It is never sent to the developer or to any third party.
 
@@ -18,13 +20,17 @@ This information is stored **only on your device**. It is never sent to the deve
 SmileTrack does not:
 
 - require an account or sign-in;
-- collect your name, email, location, contacts, health records or any other personal data;
+- transmit or collect your name, email, location, contacts, health records or any other personal data;
 - use analytics, advertising or tracking of any kind;
 - share or sell any data.
 
-## Notifications and Live Activities
+## Notifications, widgets, Live Activities and Shortcuts
 
-With your permission, the app schedules local notifications (daily limit and tray change reminders) and shows a Live Activity on your Lock Screen. These are created on your device and do not use any server.
+With your permission, the app schedules local notifications (daily limit and tray change reminders) and shows a Live Activity on your Lock Screen and Dynamic Island. Home Screen/Lock Screen widgets, the Control Center toggle and Siri/Shortcuts actions all read and update your data locally on your device without using any server.
+
+## PDF reports
+
+You can generate a PDF compliance report to share with your orthodontist. The PDF (including your optional name, if you entered one) is created entirely on your device and is only shared where you choose via the standard iOS share sheet.
 
 ## Camera
 
@@ -36,7 +42,7 @@ On devices that support Apple Intelligence, the Tips tab can show personalized i
 
 ## Deleting your data
 
-You can delete individual records in the app at any time. Deleting the app removes all of its data from your device.
+You can delete individual records or clear your optional name in the app at any time. Deleting the app removes all of its data from your device.
 
 ## Children
 
