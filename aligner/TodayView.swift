@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import AppIntents
 
 /// Main screen: tracks time without aligners against the daily limit.
 struct TodayView: View {
@@ -117,6 +118,12 @@ struct TodayView: View {
         let isOff = activeSession != nil
         return Button {
             Task { await AlignerStore.setOut(!isOff, context: context) }
+            // Lets Siri learn the routine and suggest the matching shortcut.
+            if isOff {
+                IntentDonationManager.shared.donate(intent: PutAlignersInIntent())
+            } else {
+                IntentDonationManager.shared.donate(intent: TakeAlignersOutIntent())
+            }
         } label: {
             Text(isOff ? "Put Aligners In" : "Take Aligners Out")
                 .frame(maxWidth: .infinity)

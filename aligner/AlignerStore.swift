@@ -72,19 +72,22 @@ enum AlignerStore {
     /// Writes the state the widgets and controls read, then asks the system to redraw them.
     /// `force` redraws even if the snapshot is unchanged, e.g. after the daily limit changed.
     static func publishSnapshot(context: ModelContext, force: Bool = false) {
-        let now = Date.now
+        let snapshot = currentSnapshot(context: context)
+        guard force || snapshot != AlignerSnapshot.load() else { return }
+        snapshot.save()
+        WidgetCenter.shared.reloadAllTimelines()
+        ControlCenter.shared.reloadAllControls()
+    }
+
+    /// Current state in the compact form used by widgets, controls and Siri answers.
+    static func currentSnapshot(context: ModelContext, now: Date = .now) -> AlignerSnapshot {
         let sessions = (try? context.fetch(FetchDescriptor<OffSession>())) ?? []
         let plan = try? context.fetch(FetchDescriptor<TreatmentPlan>()).first
-
-        let snapshot = AlignerSnapshot(
+        return AlignerSnapshot(
             offSince: sessions.first { $0.end == nil }?.start,
             day: Calendar.current.startOfDay(for: now),
             completedOffTime: sessions.filter { $0.end != nil }.totalOffTime(on: now, now: now),
             schedule: plan?.schedule
         )
-        guard force || snapshot != AlignerSnapshot.load() else { return }
-        snapshot.save()
-        WidgetCenter.shared.reloadAllTimelines()
-        ControlCenter.shared.reloadAllControls()
     }
 }
