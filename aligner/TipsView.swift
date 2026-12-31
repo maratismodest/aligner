@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 struct Tip: Identifiable {
     let title: String
@@ -100,6 +101,8 @@ struct TipsView: View {
     var body: some View {
         NavigationStack {
             List {
+                PersonalInsightsSection()
+
                 ForEach(TipCategory.allCases) { category in
                     Section {
                         ForEach(category.tips) { tip in
@@ -121,6 +124,95 @@ struct TipsView: View {
     }
 }
 
+/// "For You": tips generated on device from the user's own statistics.
+private struct PersonalInsightsSection: View {
+    @Query private var sessions: [OffSession]
+    @State private var model = InsightsModel()
+
+    var body: some View {
+        Group {
+            if model.phase != .unsupported {
+                Section {
+                    content
+                } header: {
+                    Label("For You", systemImage: "sparkles")
+                } footer: {
+                    if model.phase == .done {
+                        Text("Created on device by Apple Intelligence from your recent days.")
+                    }
+                }
+            }
+        }
+        .task { await model.load(stats: stats) }
+    }
+
+    private var stats: WearStats {
+        WearStats(sessions: sessions, dailyOffLimit: dailyOffLimit)
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        switch model.phase {
+        case .idle, .unsupported:
+            EmptyView()
+        case .unavailable(let message):
+            Text(message)
+                .foregroundStyle(.secondary)
+        case .notEnoughData:
+            Text("Track your aligners for a few days to get personal tips based on your habits.")
+                .foregroundStyle(.secondary)
+        case .generating where model.items.isEmpty:
+            HStack(spacing: 10) {
+                ProgressView()
+                Text("Looking at your habits…")
+                    .foregroundStyle(.secondary)
+            }
+        case .generating, .done:
+            ForEach(Array(model.items.enumerated()), id: \.offset) { _, item in
+                InsightRow(item: item)
+            }
+            if model.phase == .done {
+                Button("Refresh Tips", systemImage: "arrow.clockwise") {
+                    Task { await model.load(stats: stats, force: true) }
+                }
+            }
+        case .failed(let message):
+            Text(message)
+                .foregroundStyle(.secondary)
+            Button("Try Again", systemImage: "arrow.clockwise") {
+                Task { await model.load(stats: stats, force: true) }
+            }
+        }
+    }
+}
+
+private struct InsightRow: View {
+    let item: InsightItem
+
+    private var icon: (name: String, color: Color) {
+        switch item.kind {
+        case "praise": ("hand.thumbsup.fill", .green)
+        case "warning": ("exclamationmark.triangle.fill", .orange)
+        default: ("lightbulb.fill", .yellow)
+        }
+    }
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Image(systemName: icon.name)
+                .foregroundStyle(icon.color)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(item.headline)
+                    .font(.headline)
+                Text(item.advice)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .padding(.vertical, 2)
+    }
+}
+
 struct TipRow: View {
     let tip: Tip
 
@@ -138,4 +230,5 @@ struct TipRow: View {
 
 #Preview {
     TipsView()
+        .modelContainer(for: [OffSession.self, TreatmentPlan.self], inMemory: true)
 }
