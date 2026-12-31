@@ -1,10 +1,15 @@
 import SwiftUI
 import SwiftData
+import QuickLook
 
 /// Tray change schedule based on the treatment plan.
 struct ScheduleView: View {
     @Query private var plans: [TreatmentPlan]
+    @Query private var sessions: [OffSession]
+    @AppStorage(SettingsView.patientNameKey) private var patientName = ""
     @State private var isEditing = false
+    @State private var reportURL: URL?
+    @State private var showNoDataAlert = false
 
     var body: some View {
         NavigationStack {
@@ -24,14 +29,37 @@ struct ScheduleView: View {
             }
             .navigationTitle("Schedule")
             .toolbar {
-                if !plans.isEmpty {
-                    Button("Edit") { isEditing = true }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button("Doctor Report", systemImage: "doc.text") { makeReport() }
                 }
+                if !plans.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Edit") { isEditing = true }
+                    }
+                }
+            }
+            .quickLookPreview($reportURL)
+            .alert("Not Enough Data Yet", isPresented: $showNoDataAlert) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("The report covers completed days. Set up your treatment plan or log some sessions, and check back tomorrow.")
             }
             .sheet(isPresented: $isEditing) {
                 PlanEditor(plan: plans.first)
             }
         }
+    }
+}
+
+extension ScheduleView {
+    /// Builds the PDF for the orthodontist and opens it in Quick Look, which offers sharing.
+    private func makeReport() {
+        let report = ComplianceReport(sessions: sessions, plan: plans.first, dailyOffLimit: dailyOffLimit)
+        guard !report.isEmpty else {
+            showNoDataAlert = true
+            return
+        }
+        reportURL = ReportPDF.make(report: report, patientName: patientName)
     }
 }
 
